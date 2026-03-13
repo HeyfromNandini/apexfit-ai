@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+*.log
+backend/database.db
+backend/database.db-shm
+backend/database.db-wal
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

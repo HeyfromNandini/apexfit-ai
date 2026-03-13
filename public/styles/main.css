@@ -1,0 +1,355 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0f0f1e;
+  color: #ffffff;
+}
+
+/* Goal Selection Screen */
+.goal-selection-screen {
+  overflow-y: auto;
+}
+
+.selection-content {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.header h1 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header p {
+  font-size: 1.1em;
+  color: #b0b0b0;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section h2 {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #667eea;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.grid-item {
+  padding: 20px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.grid-item:hover {
+  border-color: #667eea;
+  background: #252541;
+}
+
+.grid-item.selected {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+.start-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  font-size: 1.1em;
+}
+
+/* Buttons */
+.primary-btn,
+.control-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #667eea;
+  color: #ffffff;
+}
+
+.primary-btn:hover:not(:disabled),
+.control-btn:hover:not(:disabled) {
+  background: #764ba2;
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+}
+
+.primary-btn:disabled,
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.control-btn.danger {
+  background: #e74c3c;
+}
+
+.control-btn.danger:hover:not(:disabled) {
+  background: #c0392b;
+}
+
+/* Workout Screen */
+.workout-screen {
+  overflow-y: auto;
+}
+
+.workout-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px 40px;
+  text-align: center;
+  border-bottom: 2px solid #667eea;
+}
+
+.workout-header h1 {
+  font-size: 2em;
+  margin: 0;
+}
+
+.workout-content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  flex: 1;
+  gap: 30px;
+  padding: 30px;
+}
+
+.trainer-container {
+  background: #1a1a2e;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #333;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trainer-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.exercise-info {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 25px;
+  border: 2px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 40px;
+  background: #0f0f1e;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.9em;
+  transition: width 0.3s ease;
+}
+
+.exercise-info h2 {
+  font-size: 1.8em;
+  color: #667eea;
+  margin: 0;
+}
+
+.exercise-details {
+  font-size: 0.95em;
+  color: #b0b0b0;
+}
+
+.exercise-details p {
+  margin: 10px 0;
+}
+
+.exercise-details strong {
+  color: #667eea;
+}
+
+.workout-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 30px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  border: 2px solid #333;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.control-btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+.voice-info {
+  text-align: center;
+  padding: 20px;
+  background: #1a1a2e;
+  color: #b0b0b0;
+  font-size: 0.9em;
+  border-top: 1px solid #333;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  height: 100vh;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  color: #e74c3c;
+  height: 100vh;
+  padding: 40px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .workout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-container {
+    min-height: 400px;
+  }
+
+  .header h1 {
+    font-size: 2em;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .selection-content {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 1.5em;
+  }
+
+  .header p {
+    font-size: 1em;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workout-header {
+    padding: 20px;
+  }
+
+  .workout-header h1 {
+    font-size: 1.5em;
+  }
+
+  .workout-content {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .trainer-container {
+    min-height: 300px;
+  }
+
+  .exercise-info {
+    padding: 15px;
+  }
+
+  .workout-controls {
+    flex-direction: column;
+    position: static;
+  }
+
+  .control-btn {
+    width: 100%;
+  }
+}
